@@ -1,0 +1,27 @@
+OK  annual_irr matches a case with a known answer
+OK  annual_irr returns the expected bounds for out-of-range returns
+OK  pool workers=1 chunksize=auto identical to sequential (40 scenarios)
+OK  pool workers=2 chunksize=auto identical to sequential (40 scenarios)
+OK  pool workers=3 chunksize=7 identical to sequential (40 scenarios)
+OK  pool workers=4 chunksize=1 identical to sequential (40 scenarios)
+OK  threads workers=1 chunksize=auto identical to sequential (40 scenarios)
+OK  threads workers=2 chunksize=auto identical to sequential (40 scenarios)
+OK  threads workers=3 chunksize=7 identical to sequential (40 scenarios)
+OK  threads workers=4 chunksize=1 identical to sequential (40 scenarios)
+ALL CHECKS PASSED
+PASS: batch_size=1
+PASS: batch_size=7
+PASS: batch_size=64
+ALL NUMPY CHECKS PASSED
+OK: Numba matches sequential (40 scenarios)
+Maximum IRR difference: 1.110e-15
+ALL NUMBA CHECKS PASSED
+PASS: workers=1, batch_size=1, max IRR difference=1.110e-15
+PASS: workers=2, batch_size=7, max IRR difference=1.110e-15
+PASS: workers=2, batch_size=64, max IRR difference=1.110e-15
+ALL PARALLEL NUMBA CHECKS PASSED
+PASS: workers=1, chunksize=0, max IRR difference=1.110e-15
+PASS: workers=2, chunksize=7, max IRR difference=1.110e-15
+PASS: workers=2, chunksize=1, max IRR difference=1.110e-15
+ALL NUMBA POOL CHECKS PASSED
+ALL FINAL CORRECTNESS CHECKS PASSED

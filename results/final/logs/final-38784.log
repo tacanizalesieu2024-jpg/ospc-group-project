@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 38784
+Version: numba_parallel
+Scaling: strong
+Workers: 4
+Scenarios: 100000
+Allocated CPUs: 64
+Allowed CPUs: pid 669160's current affinity list: 16-39,42-49,272-295,298-305
+Load before: 65.46 65.48 64.87 65/7776 669168
+Selected CPUs: 16,17,18,19
+Repetition: 1
+[numba_parallel] scenarios=100000 properties=500
+[numba_parallel] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numba_parallel] covenant breached in 0 scenarios (0.00%)
+[numba_parallel] workers=4 load=0.0003s startup=1.1605s compute=77.1410s elapsed=78.3015s
+Repetition: 2
+[numba_parallel] scenarios=100000 properties=500
+[numba_parallel] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numba_parallel] covenant breached in 0 scenarios (0.00%)
+[numba_parallel] workers=4 load=0.0003s startup=1.1383s compute=77.6196s elapsed=78.7579s
+Repetition: 3
+[numba_parallel] scenarios=100000 properties=500
+[numba_parallel] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numba_parallel] covenant breached in 0 scenarios (0.00%)
+[numba_parallel] workers=4 load=0.0003s startup=1.1438s compute=76.8717s elapsed=78.0156s
+Repetition: 4
+[numba_parallel] scenarios=100000 properties=500
+[numba_parallel] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numba_parallel] covenant breached in 0 scenarios (0.00%)
+[numba_parallel] workers=4 load=0.0003s startup=1.1288s compute=77.2078s elapsed=78.3366s
+Repetition: 5
+[numba_parallel] scenarios=100000 properties=500
+[numba_parallel] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numba_parallel] covenant breached in 0 scenarios (0.00%)
+[numba_parallel] workers=4 load=0.0003s startup=1.1558s compute=77.3235s elapsed=78.4794s
+Load after: 67.13 66.70 65.66 66/7764 674608
+Results saved to results/final/strong/numba_parallel_w4_n100000_38784.csv

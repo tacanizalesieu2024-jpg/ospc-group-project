@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 40180
+Version: numba_pool
+Scaling: weak
+Workers: 64
+Scenarios: 200000
+Allocated CPUs: 64
+Allowed CPUs: pid 1155984's current affinity list: 22-53,278-309
+Load before: 18.26 11.10 9.78 9/7475 1155992
+Selected CPUs: 22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309
+Repetition: 1
+[numba_pool] scenarios=200000 properties=500
+[numba_pool] 5th-percentile IRR = 14.2673%  median IRR = 16.8701%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=64 load=0.0002s startup=0.7099s compute=3.7316s elapsed=4.4415s
+Repetition: 2
+[numba_pool] scenarios=200000 properties=500
+[numba_pool] 5th-percentile IRR = 14.2673%  median IRR = 16.8701%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=64 load=0.0002s startup=0.6977s compute=3.5650s elapsed=4.2627s
+Repetition: 3
+[numba_pool] scenarios=200000 properties=500
+[numba_pool] 5th-percentile IRR = 14.2673%  median IRR = 16.8701%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=64 load=0.0002s startup=0.6964s compute=3.7898s elapsed=4.4862s
+Repetition: 4
+[numba_pool] scenarios=200000 properties=500
+[numba_pool] 5th-percentile IRR = 14.2673%  median IRR = 16.8701%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=64 load=0.0002s startup=0.6967s compute=3.5461s elapsed=4.2428s
+Repetition: 5
+[numba_pool] scenarios=200000 properties=500
+[numba_pool] 5th-percentile IRR = 14.2673%  median IRR = 16.8701%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=64 load=0.0002s startup=0.6963s compute=3.7589s elapsed=4.4552s
+Load after: 36.93 16.07 11.46 9/7458 1156592
+Results saved to results/final/weak/numba_pool_w64_n200000_40180.csv

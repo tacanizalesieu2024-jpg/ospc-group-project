@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 40126
+Version: pool
+Scaling: weak
+Workers: 4
+Scenarios: 12500
+Allocated CPUs: 64
+Allowed CPUs: pid 918343's current affinity list: 10-17,26-49,266-273,282-305
+Load before: 12.82 12.68 18.12 18/7523 918351
+Selected CPUs: 10,11,12,13
+Repetition: 1
+[pool] scenarios=12500 properties=500
+[pool] 5th-percentile IRR = 14.3307%  median IRR = 16.8560%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=4 load=0.0090s startup=0.0096s compute=20.6072s elapsed=20.6168s
+Repetition: 2
+[pool] scenarios=12500 properties=500
+[pool] 5th-percentile IRR = 14.3307%  median IRR = 16.8560%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=4 load=0.0075s startup=0.0116s compute=20.7932s elapsed=20.8048s
+Repetition: 3
+[pool] scenarios=12500 properties=500
+[pool] 5th-percentile IRR = 14.3307%  median IRR = 16.8560%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=4 load=0.0077s startup=0.0104s compute=20.6467s elapsed=20.6572s
+Repetition: 4
+[pool] scenarios=12500 properties=500
+[pool] 5th-percentile IRR = 14.3307%  median IRR = 16.8560%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=4 load=0.0075s startup=0.0102s compute=20.7077s elapsed=20.7179s
+Repetition: 5
+[pool] scenarios=12500 properties=500
+[pool] 5th-percentile IRR = 14.3307%  median IRR = 16.8560%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=4 load=0.0075s startup=0.0083s compute=21.1963s elapsed=21.2046s
+Load after: 15.96 13.90 18.00 3/7491 919124
+Results saved to results/final/weak/pool_w4_n12500_40126.csv

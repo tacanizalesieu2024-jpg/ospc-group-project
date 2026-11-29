@@ -1,0 +1,159 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 38767
+Version: numpy
+Scaling: strong
+Workers: 1
+Scenarios: 100000
+Allocated CPUs: 64
+Allowed CPUs: pid 539240's current affinity list: 8-15,33-39,42-51,84-90,264-271,289-295,298-307,340-346
+Load before: 73.36 74.51 77.01 73/9175 539248
+Selected CPUs: 8
+Repetition: 1
+[numpy] batch_size=128
+[numpy_batch_128] scenarios=100000 properties=500
+[numpy_batch_128] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numpy_batch_128] covenant breached in 0 scenarios (0.00%)
+[numpy_batch_128] workers=1 load=0.0123s startup=0.0000s compute=120.6354s elapsed=120.6354s
+	Command being timed: "python src/vectorized.py --scenarios 100000 --properties 500 --seed 2026 --rep 1 --csv results/final/strong/numpy_w1_n100000_38767.csv --batch-size 128"
+	User time (seconds): 110.98
+	System time (seconds): 9.74
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 163804
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1491024
+	Voluntary context switches: 806
+	Involuntary context switches: 171
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Repetition: 2
+[numpy] batch_size=128
+[numpy_batch_128] scenarios=100000 properties=500
+[numpy_batch_128] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numpy_batch_128] covenant breached in 0 scenarios (0.00%)
+[numpy_batch_128] workers=1 load=0.0102s startup=0.0000s compute=121.1675s elapsed=121.1675s
+	Command being timed: "python src/vectorized.py --scenarios 100000 --properties 500 --seed 2026 --rep 2 --csv results/final/strong/numpy_w1_n100000_38767.csv --batch-size 128"
+	User time (seconds): 111.31
+	System time (seconds): 9.94
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:01.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 164356
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1091415
+	Voluntary context switches: 562
+	Involuntary context switches: 228
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Repetition: 3
+[numpy] batch_size=128
+[numpy_batch_128] scenarios=100000 properties=500
+[numpy_batch_128] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numpy_batch_128] covenant breached in 0 scenarios (0.00%)
+[numpy_batch_128] workers=1 load=0.0106s startup=0.0000s compute=121.0407s elapsed=121.0407s
+	Command being timed: "python src/vectorized.py --scenarios 100000 --properties 500 --seed 2026 --rep 3 --csv results/final/strong/numpy_w1_n100000_38767.csv --batch-size 128"
+	User time (seconds): 111.51
+	System time (seconds): 9.61
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:01.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 167796
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1091427
+	Voluntary context switches: 561
+	Involuntary context switches: 342
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Repetition: 4
+[numpy] batch_size=128
+[numpy_batch_128] scenarios=100000 properties=500
+[numpy_batch_128] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numpy_batch_128] covenant breached in 0 scenarios (0.00%)
+[numpy_batch_128] workers=1 load=0.0105s startup=0.0000s compute=120.7564s elapsed=120.7564s
+	Command being timed: "python src/vectorized.py --scenarios 100000 --properties 500 --seed 2026 --rep 4 --csv results/final/strong/numpy_w1_n100000_38767.csv --batch-size 128"
+	User time (seconds): 111.43
+	System time (seconds): 9.40
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 162476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1091400
+	Voluntary context switches: 561
+	Involuntary context switches: 338
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Repetition: 5
+[numpy] batch_size=128
+[numpy_batch_128] scenarios=100000 properties=500
+[numpy_batch_128] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[numpy_batch_128] covenant breached in 0 scenarios (0.00%)
+[numpy_batch_128] workers=1 load=0.0151s startup=0.0000s compute=120.2019s elapsed=120.2019s
+	Command being timed: "python src/vectorized.py --scenarios 100000 --properties 500 --seed 2026 --rep 5 --csv results/final/strong/numpy_w1_n100000_38767.csv --batch-size 128"
+	User time (seconds): 110.93
+	System time (seconds): 9.35
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 167548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1091427
+	Voluntary context switches: 634
+	Involuntary context switches: 341
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Load after: 74.37 74.38 75.83 80/8927 562200
+Results saved to results/final/strong/numpy_w1_n100000_38767.csv

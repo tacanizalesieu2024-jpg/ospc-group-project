@@ -8,74 +8,182 @@ probability that the loan-to-value (LTV) covenant is breached at least once?
 
 **Team:** 
 
+## Final results
+
+All final experiments use the frozen financial model
+identified by the Git tag `model-final`.
+
+| Metric | Result |
+|---|---:|
+| Strong-scaling workload | 100,000 scenarios |
+| Sequential Python runtime | 672.5467 s |
+| Best Python process pool runtime | 39.0551 s |
+| Best Numba process pool runtime | 3.0885 s |
+| Overall acceleration | 217.76x |
+| Numba pool parallel speedup | 23.85x |
+| Numba pool weak efficiency at 64 workers | 68.01% |
+| 5th-percentile annual IRR | 14.2676% |
+| Median annual IRR | 16.8661% |
+| Observed LTV breaches | 0 / 100,000 |
+
+Zero observed breaches does not establish zero underlying risk.
+
+The complete methodology, results, profiling analysis,
+Amdahl's Law comparison and experimental limitations are
+available in [Final benchmark results](docs/final_results.md).
+
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/model.py` | Shared model: portfolio, random streams, one-scenario simulation |
-| `src/common.py` | Command line, timing and CSV logging shared by all versions |
-| `src/sequential.py` | Sequential baseline |
-| `src/pool.py` | Process-pool version (`multiprocessing.Pool`) |
-| `tests/check_equivalence.py` | Automated check: parallel results = sequential results |
-| `jobs/` | Slurm job scripts |
-| `results/` | Raw timings, one CSV row per run |
-| `analysis/plot_scaling.py` | Builds the scaling table and plot from the CSVs |
+| `src/model.py` | Frozen financial model |
+| `src/common.py` | Shared CLI, timing and logging |
+| `src/sequential.py` | Sequential Python baseline |
+| `src/pool.py` | Python multiprocessing |
+| `src/threads.py` | Python threading |
+| `src/vectorized.py` | NumPy vectorization |
+| `src/numba_version.py` | Serial Numba |
+| `src/numba_parallel.py` | Parallel Numba using prange |
+| `src/numba_pool.py` | Numba multiprocessing |
+| `src/numba_benchmark.py` | Unified Numba benchmark CLI |
+| `tests/` | Numerical correctness tests |
+| `jobs/final.sh` | Final benchmark execution |
+| `jobs/profile_final.sh` | Final profiling execution |
+| `analysis/plot_final.py` | Final tables and figures |
+| `analysis/profile_numba_final.py` | Numba phase profiling |
+| `results/final/` | Final measurements, logs and figures |
+| `docs/final_results.md` | Final experimental analysis |
+| `docs/profiling.md` | Earlier profiling investigation |
+
+Earlier experimental results are retained for historical
+reference. Final frozen-model results are stored separately
+under `results/final/`.
 
 ## Run on the cluster
 
-Open a terminal in JupyterLab (https://jupyter.iesci.tech:8085), then:
+Open a terminal in JupyterLab
+(https://jupyter.iesci.tech:8085).
+
+From the repository root:
 
 ```bash
-git clone <URL of this repository>
-cd <repository folder>
 export PATH=/data/software/envs/ospc/bin:$PATH
+export PYTHONPATH="$PWD:$PWD/src"
 ```
 
-### Small configuration (under five minutes)
+### Numerical correctness tests
 
 ```bash
-python tests/check_equivalence.py
-python src/sequential.py --scenarios 200
-python src/pool.py --scenarios 200 --workers 2
+python -m tests.check_equivalence
+python -m tests.check_vectorized
+python -m tests.check_numba
+python -m tests.check_numba_parallel
+python -m tests.check_numba_pool
 ```
 
-Both versions must print the same 5th-percentile IRR and the same breach count.
+Python multiprocessing and threading must match sequential
+Python exactly. NumPy and Numba allow small floating-point
+differences in IRR. All implementations must produce identical
+scenario-level LTV breach flags in the correctness tests.
 
-### Measurements (batch jobs)
+### Final measurements
 
-Problem size = number of scenarios (`SCENARIOS`). Each job runs 5 repetitions.
+Supported implementations: sequential, pool, threads,
+numpy, numba_serial, numba_parallel and numba_pool.
+
+All official measurements use 500 properties, seed 2026,
+five repetitions and the haskell compute node.
+
+Strong scaling uses 100,000 scenarios.
+
+Example: sequential baseline.
 
 ```bash
-# Sequential baseline
-sbatch --export=ALL,SCENARIOS=10000 jobs/sequential.sh
-
-# Strong scaling of the pool: 1, 2, 4, 8, 16, 32 workers (2 CPUs = 1 physical core)
-for cpus in 2 4 8 16 32 64; do
-    sbatch --cpus-per-task=$cpus --export=ALL,SCENARIOS=10000 jobs/pool.sh
-done
-
-squeue -u $USER          # R = running, PD = waiting
+sbatch --nodelist=haskell --dependency=singleton --cpus-per-task=64 --hint=multithread --export=ALL,VERSION=sequential,SCALING=strong,WORKERS=1,SCENARIOS=100000,REPS=5 jobs/final.sh
 ```
 
-The 64-CPU job only starts when the JupyterLab session is stopped, because the
-session uses 2 of the 64 CPUs of the account.
-
-### Table and plot
+Example: Numba process pool with 32 workers.
 
 ```bash
-python analysis/plot_scaling.py --scenarios 10000
+sbatch --nodelist=haskell --dependency=singleton --cpus-per-task=64 --hint=multithread --export=ALL,VERSION=numba_pool,SCALING=strong,WORKERS=32,SCENARIOS=100000,REPS=5 jobs/final.sh
 ```
 
-Writes `results/scaling.png` and prints run time, speedup and efficiency.
+Parallel implementations use worker counts of
+1, 2, 4, 8, 16, 32 and 64.
+
+Sequential Python and serial Numba use one worker.
+NumPy uses one worker with batch sizes 16, 64 and 128.
+Parallel Numba uses batch size 64.
+
+NumPy batch size is selected through the BATCH job variable.
+
+### Weak scaling
+
+Weak scaling uses 3,125 scenarios per worker for both
+the Python process pool and the Numba process pool.
+
+Example: 64-worker Numba weak-scaling measurement.
+
+```bash
+sbatch --nodelist=haskell --dependency=singleton --cpus-per-task=64 --hint=multithread --export=ALL,VERSION=numba_pool,SCALING=weak,WORKERS=64,SCENARIOS=200000,REPS=5 jobs/final.sh
+```
+
+The benchmark reserves 64 logical CPUs and selects one
+hardware thread per physical core before using sibling
+hardware threads.
+
+The dotted vertical line at 32 workers in the scaling
+figures marks the physical-core boundary.
+
+Submit jobs in batches respecting Slurm submission limits.
+Stop the JupyterLab server after submission to release
+its two allocated CPUs.
+
+Singleton dependencies prevent our final benchmark jobs
+from overlapping, but do not exclude other users' workloads.
+
+### Tables and figures
+
+Regenerate the final summary tables and figures:
+
+```bash
+python analysis/plot_final.py
+```
+
+Outputs are saved in `results/final/summary/`.
+
+The plotting script expects the original 165 strong and
+70 weak measurements. Archive existing measurements
+before conducting a new benchmark campaign.
 
 ## Reproducibility
 
-- Every scenario has its own random stream, derived from `(seed, scenario index)`
-  with NumPy's `SeedSequence`. Results do not depend on the number of workers,
-  the chunk size, or the order in which workers finish.
-- Each run records node, Slurm job ID, node load and date in its CSV row.
+- The financial model is verified against `model-final`.
+- Each scenario uses a deterministic random stream.
+- Results are independent of worker count and execution
+  order, subject to documented numerical tolerances.
+- CSVs record repetitions, timing, node, Slurm job ID,
+  node load and financial results.
+- Logs record model checksum, Git revision and CPU affinity.
+- Median runtime is the primary performance metric.
+- Error bars represent observed minimum and maximum times.
+- The diagnostic rerun is retained separately from the
+  official weak-scaling dataset.
 
 ## Use of generative AI
+
+For the final benchmarking and weak-scaling contribution,
+ChatGPT assisted with implementation development, correctness
+tests, Slurm scripts, benchmark planning, profiling,
+diagnostic analysis, plotting and documentation.
+
+Alvaro Franco Rodriguez executed the experiments on the
+university cluster, inspected the outputs and verified
+the numerical correctness and experimental results.
+
+This disclosure covers the final benchmarking contribution.
+Other team members should document their own use of
+generative AI where applicable.
 
 ## Model Input Calibration
 
