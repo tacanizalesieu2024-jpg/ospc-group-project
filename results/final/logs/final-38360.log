@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 38360
+Version: sequential
+Scaling: strong
+Workers: 1
+Scenarios: 100000
+Allocated CPUs: 64
+Allowed CPUs: pid 3107084's current affinity list: 28-59,284-315
+Load before: 3.03 6.18 8.33 3/8185 3107092
+Selected CPUs: 28
+Repetition: 1
+[sequential] scenarios=100000 properties=500
+[sequential] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[sequential] covenant breached in 0 scenarios (0.00%)
+[sequential] workers=1 load=0.0111s startup=0.0000s compute=663.3488s elapsed=663.3488s
+Repetition: 2
+[sequential] scenarios=100000 properties=500
+[sequential] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[sequential] covenant breached in 0 scenarios (0.00%)
+[sequential] workers=1 load=0.0094s startup=0.0000s compute=672.9559s elapsed=672.9559s
+Repetition: 3
+[sequential] scenarios=100000 properties=500
+[sequential] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[sequential] covenant breached in 0 scenarios (0.00%)
+[sequential] workers=1 load=0.0094s startup=0.0000s compute=672.3592s elapsed=672.3592s
+Repetition: 4
+[sequential] scenarios=100000 properties=500
+[sequential] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[sequential] covenant breached in 0 scenarios (0.00%)
+[sequential] workers=1 load=0.0094s startup=0.0000s compute=672.5467s elapsed=672.5467s
+Repetition: 5
+[sequential] scenarios=100000 properties=500
+[sequential] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[sequential] covenant breached in 0 scenarios (0.00%)
+[sequential] workers=1 load=0.0094s startup=0.0000s compute=673.8504s elapsed=673.8504s
+Load after: 6.72 7.12 6.97 8/7549 3138724
+Results saved to results/final/strong/sequential_w1_n100000_38360.csv

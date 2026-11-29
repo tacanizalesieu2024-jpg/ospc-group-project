@@ -1,0 +1,19 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 38356
+Version: pool
+Scaling: pilot
+Workers: 32
+Scenarios: 40
+Allocated CPUs: 64
+Allowed CPUs: pid 3098073's current affinity list: 28-59,284-315
+Load before: 6.06 5.69 10.83 3/8293 3098081
+Selected CPUs: 28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+Repetition: 1
+[pool] scenarios=40 properties=500
+[pool] 5th-percentile IRR = 14.1926%  median IRR = 16.8271%
+[pool] covenant breached in 0 scenarios (0.00%)
+[pool] workers=32 load=0.1801s startup=0.1198s compute=0.0227s elapsed=0.1425s
+Load after: 6.06 5.69 10.83 10/8301 3098131
+Results saved to results/final/pilot/pool_w32_n40_38356.csv

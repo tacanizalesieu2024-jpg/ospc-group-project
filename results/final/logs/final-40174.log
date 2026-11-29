@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 40174
+Version: numba_pool
+Scaling: weak
+Workers: 1
+Scenarios: 3125
+Allocated CPUs: 64
+Allowed CPUs: pid 1153422's current affinity list: 22-53,278-309
+Load before: 8.20 8.27 8.89 9/7419 1153430
+Selected CPUs: 22
+Repetition: 1
+[numba_pool] scenarios=3125 properties=500
+[numba_pool] 5th-percentile IRR = 14.4011%  median IRR = 16.8412%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=1 load=0.0003s startup=1.5974s compute=2.2892s elapsed=3.8866s
+Repetition: 2
+[numba_pool] scenarios=3125 properties=500
+[numba_pool] 5th-percentile IRR = 14.4011%  median IRR = 16.8412%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=1 load=0.0003s startup=0.7099s compute=2.2987s elapsed=3.0085s
+Repetition: 3
+[numba_pool] scenarios=3125 properties=500
+[numba_pool] 5th-percentile IRR = 14.4011%  median IRR = 16.8412%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=1 load=0.0003s startup=0.7291s compute=2.2914s elapsed=3.0205s
+Repetition: 4
+[numba_pool] scenarios=3125 properties=500
+[numba_pool] 5th-percentile IRR = 14.4011%  median IRR = 16.8412%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=1 load=0.0003s startup=0.7100s compute=2.2972s elapsed=3.0072s
+Repetition: 5
+[numba_pool] scenarios=3125 properties=500
+[numba_pool] 5th-percentile IRR = 14.4011%  median IRR = 16.8412%
+[numba_pool] covenant breached in 0 scenarios (0.00%)
+[numba_pool] workers=1 load=0.0003s startup=0.7393s compute=2.2965s elapsed=3.0358s
+Load after: 8.51 8.34 8.90 9/7431 1153613
+Results saved to results/final/weak/numba_pool_w1_n3125_40174.csv

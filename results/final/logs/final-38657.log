@@ -1,0 +1,39 @@
+Git revision: 11dbac2685eff04d4cdc786ceeafd1e08167e1af
+Model checksum: e9b6eb72615f97859f42a6d9e8a696072a34f4a4e8a2e8d988959319324163ee  src/model.py
+Node: haskell
+Job: 38657
+Version: threads
+Scaling: strong
+Workers: 2
+Scenarios: 100000
+Allocated CPUs: 64
+Allowed CPUs: pid 4014947's current affinity list: 8-39,264-295
+Load before: 11.29 10.95 10.99 13/7503 4014962
+Selected CPUs: 8,9
+Repetition: 1
+[threads] scenarios=100000 properties=500
+[threads] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[threads] covenant breached in 0 scenarios (0.00%)
+[threads] workers=2 load=0.0102s startup=0.0003s compute=665.1089s elapsed=665.1091s
+Repetition: 2
+[threads] scenarios=100000 properties=500
+[threads] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[threads] covenant breached in 0 scenarios (0.00%)
+[threads] workers=2 load=0.0088s startup=0.0003s compute=668.5623s elapsed=668.5626s
+Repetition: 3
+[threads] scenarios=100000 properties=500
+[threads] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[threads] covenant breached in 0 scenarios (0.00%)
+[threads] workers=2 load=0.0087s startup=0.0003s compute=668.0955s elapsed=668.0958s
+Repetition: 4
+[threads] scenarios=100000 properties=500
+[threads] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[threads] covenant breached in 0 scenarios (0.00%)
+[threads] workers=2 load=0.0088s startup=0.0003s compute=661.9710s elapsed=661.9714s
+Repetition: 5
+[threads] scenarios=100000 properties=500
+[threads] 5th-percentile IRR = 14.2676%  median IRR = 16.8661%
+[threads] covenant breached in 0 scenarios (0.00%)
+[threads] workers=2 load=0.0088s startup=0.0003s compute=666.0112s elapsed=666.0115s
+Load after: 10.05 11.21 11.33 15/7521 4041093
+Results saved to results/final/strong/threads_w2_n100000_38657.csv

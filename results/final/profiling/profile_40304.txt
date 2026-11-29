@@ -1,0 +1,68 @@
+node=haskell job=40304 scenarios=2000 properties=500 start_method=fork
+
+sequential compute (profiled)  :    13.877 s   pid=1412191 allowed_cpus=[22] last_cpu=22
+pool(1) total, create->join    :    14.124 s   main pid=1412191 allowed_cpus=[22] last_cpu=22
+pool(1) worker compute         :    14.110 s   worker pid=1412288 allowed_cpus=[22] last_cpu=22
+
+pool(1) phases:
+  pool_create_s        0.0086 s
+  first_answer_s       0.0035 s
+  map_total_s         14.1107 s
+  worker_compute_s    14.1097 s
+  map_overhead_s       0.0010 s
+  shutdown_s           0.0015 s
+
+pool overhead outside compute  :    0.0147 s (0.10% of pool total)
+worker compute vs sequential   : +1.68%
+identical IRRs                 : True
+
+Note: cProfile adds the same overhead to both versions, so compare the
+two profiles with each other, not with the unprofiled CSV timings.
+
+===== sequential (main process) =====
+         396002 function calls in 13.877 seconds
+
+   Ordered by: internal time
+   List reduced from 16 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2000   11.328    0.006   12.970    0.006 model.py:120(simulate_scenario)
+     6000    1.242    0.000    1.242    0.000 {method 'tolist' of 'numpy.ndarray' objects}
+        1    0.907    0.907   13.877   13.877 model.py:189(simulate_range)
+   124000    0.338    0.000    0.338    0.000 model.py:95(npv)
+   240000    0.019    0.000    0.019    0.000 {method 'append' of 'list' objects}
+     2000    0.016    0.000    0.028    0.000 model.py:62(scenario_rng)
+     2000    0.015    0.000    0.354    0.000 model.py:93(annual_irr)
+     2000    0.009    0.000    0.010    0.000 _ufunc_config.py:496(inner)
+     2000    0.001    0.000    0.001    0.000 threading.py:124(RLock)
+     6000    0.000    0.000    0.000    0.000 multiarray.py:197(concatenate)
+     2000    0.000    0.000    0.000    0.000 {built-in method numpy._core._multiarray_umath._make_extobj}
+     2000    0.000    0.000    0.000    0.000 {built-in method _abc._abc_instancecheck}
+     2000    0.000    0.000    0.001    0.000 <frozen abc>:117(__instancecheck__)
+     2000    0.000    0.000    0.000    0.000 {method 'set' of '_contextvars.ContextVar' objects}
+     2000    0.000    0.000    0.000    0.000 {method 'reset' of '_contextvars.ContextVar' objects}
+
+
+
+===== pool worker, scenarios 0-2000 =====
+         396002 function calls in 14.110 seconds
+
+   Ordered by: internal time
+   List reduced from 16 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2000   11.449    0.006   13.108    0.007 model.py:120(simulate_scenario)
+     6000    1.213    0.000    1.213    0.000 {method 'tolist' of 'numpy.ndarray' objects}
+        1    1.002    1.002   14.110   14.110 model.py:189(simulate_range)
+   124000    0.383    0.000    0.383    0.000 model.py:95(npv)
+   240000    0.019    0.000    0.019    0.000 {method 'append' of 'list' objects}
+     2000    0.016    0.000    0.028    0.000 model.py:62(scenario_rng)
+     2000    0.016    0.000    0.398    0.000 model.py:93(annual_irr)
+     2000    0.009    0.000    0.010    0.000 _ufunc_config.py:496(inner)
+     2000    0.001    0.000    0.001    0.000 threading.py:124(RLock)
+     2000    0.000    0.000    0.000    0.000 {built-in method numpy._core._multiarray_umath._make_extobj}
+     6000    0.000    0.000    0.000    0.000 multiarray.py:197(concatenate)
+     2000    0.000    0.000    0.000    0.000 {built-in method _abc._abc_instancecheck}
+     2000    0.000    0.000    0.001    0.000 <frozen abc>:117(__instancecheck__)
+     2000    0.000    0.000    0.000    0.000 {method 'set' of '_contextvars.ContextVar' objects}
+     2000    0.000    0.000    0.000    0.000 {method 'reset' of '_contextvars.ContextVar' objects}

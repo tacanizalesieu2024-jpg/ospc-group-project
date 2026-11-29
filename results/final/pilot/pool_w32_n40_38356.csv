@@ -1,0 +1,2 @@
+version,workers,n_scenarios,n_properties,repetition,elapsed_s,startup_s,compute_s,load_s,write_s,node,slurm_job_id,node_load_1min,date,irr_p5,breach_count
+pool,32,40,500,1,0.1425,0.1198,0.0227,0.1801,0.0234,haskell,38356,6.06,2026-11-26T17:20:46,0.14192581521833375,0
