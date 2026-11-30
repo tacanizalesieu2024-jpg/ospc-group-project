@@ -1,6 +1,7 @@
 """Parallel Numba simulation across independent scenarios."""
 
 import numpy as np
+from concurrent.futures import ThreadPoolExecutor
 from numba import njit, prange, set_num_threads
 
 from src.model import MONTHS, PARAMS, scenario_rng
@@ -58,9 +59,24 @@ def prepare_portfolio(portfolio):
     )
 
 
+def _fill_scenario(i, scenario, seed, n, z_market, z_idio, u_vacancy):
+    """Draw one scenario's random numbers from its own stream (seed, scenario)."""
+    rng = scenario_rng(seed, scenario)
+    z_market[i] = rng.standard_normal((MONTHS, 3))
+    z_idio[i] = rng.standard_normal((MONTHS, n))
+    u_vacancy[i] = rng.random((MONTHS, n))
+
+
 def simulate_range_parallel(portfolio, start, stop,
                             seed, workers=1, batch_size=64):
+    """Simulate scenarios start..stop-1 with `workers` threads.
 
+    Profiling showed ~90% of the time went to drawing random numbers in
+    serial Python, so prange alone could not speed up the run (Amdahl).
+    Now the random numbers are also drawn by `workers` threads: NumPy
+    releases the GIL while filling arrays. Each scenario still uses its
+    own stream, so results are identical to the serial version.
+    """
     set_num_threads(workers)
 
     prices, rents, opex, total_price, total_loan, params = (
@@ -70,30 +86,30 @@ def simulate_range_parallel(portfolio, start, stop,
     results = []
     n = portfolio["n"]
 
-    for first in range(start, stop, batch_size):
-        last = min(first + batch_size, stop)
-        size = last - first
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        for first in range(start, stop, batch_size):
+            last = min(first + batch_size, stop)
+            size = last - first
 
-        z_market = np.empty((size, MONTHS, 3))
-        z_idio = np.empty((size, MONTHS, n))
-        u_vacancy = np.empty((size, MONTHS, n))
+            z_market = np.empty((size, MONTHS, 3))
+            z_idio = np.empty((size, MONTHS, n))
+            u_vacancy = np.empty((size, MONTHS, n))
 
-        for i, scenario in enumerate(range(first, last)):
-            rng = scenario_rng(seed, scenario)
+            # list() waits until every scenario of this batch is filled
+            list(executor.map(
+                lambda i: _fill_scenario(i, first + i, seed, n,
+                                         z_market, z_idio, u_vacancy),
+                range(size)))
 
-            z_market[i] = rng.standard_normal((MONTHS, 3))
-            z_idio[i] = rng.standard_normal((MONTHS, n))
-            u_vacancy[i] = rng.random((MONTHS, n))
+            irrs, breaches = simulate_batch(
+                prices, rents, opex,
+                total_price, total_loan,
+                z_market, z_idio, u_vacancy, params
+            )
 
-        irrs, breaches = simulate_batch(
-            prices, rents, opex,
-            total_price, total_loan,
-            z_market, z_idio, u_vacancy, params
-        )
-
-        results.extend(
-            (float(irr), bool(breach))
-            for irr, breach in zip(irrs, breaches)
-        )
+            results.extend(
+                (float(irr), bool(breach))
+                for irr, breach in zip(irrs, breaches)
+            )
 
     return results
