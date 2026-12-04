@@ -40,8 +40,10 @@ def main():
             ref_irr, ref_breach = reference
             irr, breach = result
 
+            assert np.isfinite(ref_irr) and np.isfinite(irr), "Non-finite IRR"
+
             assert np.isclose(
-                ref_irr, irr, rtol=1e-10, atol=1e-12
+                irr, ref_irr, rtol=1e-10, atol=1e-12
             ), f"IRR mismatch: scenario {s}"
 
             assert ref_breach == breach, (
