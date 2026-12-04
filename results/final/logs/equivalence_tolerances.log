@@ -1,0 +1,16 @@
+PASS: batch_size=1, max IRR difference=6.217e-15
+PASS: batch_size=7, max IRR difference=6.217e-15
+PASS: batch_size=64, max IRR difference=6.217e-15
+PASS: batch_size=128, max IRR difference=6.217e-15
+ALL NUMPY CHECKS PASSED
+OK: Numba matches sequential (40 scenarios)
+Maximum IRR difference: 1.110e-15
+ALL NUMBA CHECKS PASSED
+PASS: workers=1, batch_size=1, max IRR difference=1.110e-15
+PASS: workers=2, batch_size=7, max IRR difference=1.110e-15
+PASS: workers=2, batch_size=64, max IRR difference=1.110e-15
+ALL PARALLEL NUMBA CHECKS PASSED
+PASS: workers=1, chunksize=0, max IRR difference=1.110e-15
+PASS: workers=2, chunksize=7, max IRR difference=1.110e-15
+PASS: workers=2, chunksize=1, max IRR difference=1.110e-15
+ALL NUMBA POOL CHECKS PASSED

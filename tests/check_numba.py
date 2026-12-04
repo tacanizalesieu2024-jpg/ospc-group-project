@@ -31,8 +31,10 @@ def check_numba(scenarios=40, properties=500, seed=2026):
         difference = abs(original_irr - numba_irr)
         max_irr_difference = max(max_irr_difference, difference)
 
+        assert np.isfinite(original_irr) and np.isfinite(numba_irr), "Non-finite IRR"
+
         assert np.isclose(
-            original_irr, numba_irr, rtol=1e-10, atol=1e-12
+            numba_irr, original_irr, rtol=1e-10, atol=1e-12
         ), f"IRR mismatch in scenario {s}"
 
         # LTV breach flags must match exactly.
