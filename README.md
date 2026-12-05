@@ -18,6 +18,8 @@ identified by the Git tag `model-final`.
 | Strong-scaling workload | 100,000 scenarios |
 | Sequential Python runtime | 672.5467 s |
 | Best Python process pool runtime | 39.0551 s |
+| Best parallel Numba runtime (16 workers) | 10.8551 s |
+| Parallel Numba overall speedup | 61.96x |
 | Best Numba process pool runtime | 3.0885 s |
 | Overall acceleration | 217.76x |
 | Numba pool parallel speedup | 23.85x |
@@ -43,7 +45,7 @@ available in [Final benchmark results](docs/final_results.md).
 | `src/threads.py` | Python threading |
 | `src/vectorized.py` | NumPy vectorization |
 | `src/numba_version.py` | Serial Numba |
-| `src/numba_parallel.py` | Parallel Numba using prange |
+| `src/numba_parallel.py` | Parallel Numba using prange and threaded RNG |
 | `src/numba_pool.py` | Numba multiprocessing |
 | `src/numba_benchmark.py` | Unified Numba benchmark CLI |
 | `tests/` | Numerical correctness tests |
@@ -152,9 +154,11 @@ python analysis/plot_final.py
 
 Outputs are saved in `results/final/summary/`.
 
-The plotting script expects the original 165 strong and
-70 weak measurements. Archive existing measurements
-before conducting a new benchmark campaign.
+The plotting script expects 165 active strong and
+70 weak measurements. Superseded measurements are
+preserved in `results/final/superseded/`.
+Historical profiling describes parallel Numba before
+the parallel random-number generation fix.
 
 ## Reproducibility
 

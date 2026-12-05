@@ -26,9 +26,16 @@ Experimental configuration:
   from overlapping with each other.
 - External users' workloads are not excluded.
 
-The final dataset contains 165 strong-scaling measurements
-and 70 weak-scaling measurements, plus separate diagnostic
-and profiling experiments.
+The final dataset contains 165 active strong-scaling
+measurements and 70 weak-scaling measurements, plus
+separate diagnostic and profiling experiments.
+
+The active strong-scaling dataset incorporates the updated
+parallel Numba measurements and the Python pool 16-worker
+rerun from commits 8484945 and c69f16e.
+
+Superseded measurements are retained separately and are
+excluded from the current performance summaries.
 
 ## 2. Sequential baseline
 
@@ -88,7 +95,7 @@ Best measured configurations:
 | Python process pool | 32 | 39.055 | 17.22x |
 | NumPy, batch 16 | 1 | 114.756 | 5.86x |
 | Serial Numba | 1 | 75.231 | 8.94x |
-| Parallel Numba | 16 | 78.028 | 8.62x |
+| Parallel Numba | 16 | 10.855 | 61.96x |
 | Numba process pool | 64 | 3.089 | 217.76x |
 
 ### Python threads
@@ -110,7 +117,15 @@ The best measured runtime is 39.055 seconds at 32 workers,
 corresponding to 17.49x parallel speedup and 54.66%
 parallel efficiency.
 
-Increasing to 64 workers does not improve runtime.
+The replacement 16-worker measurement (job 41353)
+achieves a median runtime of 51.8524 seconds, a parallel
+speedup of 13.17x and efficiency of 82.34%.
+
+Its coefficient of variation is approximately 1.00%,
+compared with 24.47% in the superseded measurement.
+
+Increasing to 64 workers does not improve runtime
+relative to 32 workers.
 This is consistent with limited benefits from simultaneous
 multithreading and shared hardware resources, although
 external node load also varies between measurements.
@@ -138,21 +153,43 @@ benchmark measurements and recorded separately.
 
 ### Parallel Numba
 
-The prange implementation parallelizes the numerical kernel,
-but scenario preparation and random-number generation
-remain outside the parallel region.
+The original prange implementation parallelized the
+numerical kernel but generated random numbers sequentially.
 
-Its best runtime is 78.028 seconds at 16 workers,
-representing only 1.017x speedup relative to its own
-one-worker execution.
+Following profiling, the implementation was improved by
+using ThreadPoolExecutor to generate scenario-specific
+random numbers concurrently. NumPy releases the GIL during
+random array generation, while prange parallelizes the
+compiled numerical kernel.
+
+The deterministic random streams remain unchanged.
+
+The updated implementation achieves its best measured
+runtime at 16 workers:
+
+- Median runtime: 10.8551 seconds.
+- Overall speedup: 61.96x.
+- Parallel speedup: 7.12x.
+- Parallel efficiency: 44.50%.
+
+This is approximately 7.19x faster than the original
+16-worker implementation.
+
+Runtime increases slightly at 32 and 64 workers, indicating
+diminishing returns beyond 16 workers. Synchronization,
+memory traffic and scheduling overhead are possible
+contributors, but their individual effects were not measured.
 
 ### Numba process pool
 
 This implementation combines compiled numerical simulation
 with process-level distribution of complete scenarios.
 
-Unlike the prange implementation, random-number generation
-is also distributed across workers.
+Each process performs complete scenarios, including
+random-number generation and compiled numerical simulation.
+The updated prange implementation also parallelizes random
+generation, but uses separate threaded preparation and
+compiled kernel phases.
 
 At 64 workers:
 
@@ -236,7 +273,7 @@ For 2,000 scenarios:
 These profiled measurements should not be directly compared
 with unprofiled benchmark runtimes.
 
-### Parallel Numba phase profiling
+### Historical parallel Numba phase profiling (before RNG fix)
 
 Three repetitions with 10,000 scenarios were measured
 after compilation warm-up.
@@ -247,8 +284,9 @@ after compilation warm-up.
 | Numerical kernel (s) | 0.712 | 0.117 |
 | Outside kernel (s) | 6.726 | 7.397 |
 
-The numerical kernel accelerates by approximately 6.08x,
-but the overall runtime does not improve.
+In the original implementation, the numerical kernel
+accelerates by approximately 6.08x, but the overall
+runtime does not improve.
 
 The measured one-worker outside-kernel fraction is 90.3907%.
 
@@ -262,7 +300,7 @@ At 32 workers:
 
     Predicted speedup = 1.1026x
 
-    Observed strong-scaling speedup = 1.0096x
+    Observed pre-fix strong-scaling speedup = 1.0096x
 
     Observed profiling speedup = approximately 0.990x
 
@@ -278,6 +316,20 @@ collection. It is not a measurement of RNG time alone.
 
 The estimated serial fraction is workload-specific and
 Amdahl's Law assumes ideal scaling of the parallel portion.
+
+These profiling measurements describe the implementation
+before the parallel RNG fix. They explain the original
+scaling limitation but do not estimate the serial fraction
+of the updated implementation.
+
+After the fix, the observed parallel speedup at 32 workers
+increases to 6.7442x. The best observed parallel speedup
+is 7.1198x at 16 workers.
+
+The before-and-after Amdahl figure retains the historical
+prediction and measurements alongside the updated results.
+Exceeding the historical prediction reflects a change in
+the implementation, not a violation of Amdahl's Law.
 
 ### Process-pool effective serial fraction
 
@@ -337,7 +389,10 @@ samples.
   values must not be interpreted as zero memory consumption.
 - Profiling uses smaller workloads and introduces
   instrumentation overhead.
-- The measured serial fraction is an approximation.
+- The historical serial fraction is an approximation
+  and does not apply directly to the updated implementation.
+- Replacement jobs received 64 logical CPUs, but allocation
+  records alone do not establish exact CPU affinity.
 - Runtime error bars show the observed minimum and maximum
   across repetitions, not confidence intervals.
 
@@ -355,9 +410,17 @@ The experiments demonstrate that accelerating only a
 numerical kernel is insufficient when sequential preparation
 dominates overall runtime.
 
+The parallel RNG fix addresses the bottleneck identified
+during profiling, reducing the best parallel Numba runtime
+from 78.028 to 10.8551 seconds.
+
+Nevertheless, the Numba process pool remains the fastest
+measured implementation for the tested workload.
+
 ## 10. Experimental artifacts
 
-- Raw strong-scaling data: results/final/strong/
+- Active strong-scaling data: results/final/strong/
+- Superseded measurements: results/final/superseded/
 - Raw weak-scaling data: results/final/weak/
 - Diagnostic rerun: results/final/weak_diagnostic/
 - Profiling data: results/final/profiling/

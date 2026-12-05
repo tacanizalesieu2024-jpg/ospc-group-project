@@ -309,17 +309,32 @@ observed = [
     for w in WORKERS
 ]
 
+historical = read_groups("superseded")
+
+assert all(
+    len(historical[("numba_parallel", w)]) == 5
+    for w in WORKERS
+)
+
+before_fix = [
+    median(historical[("numba_parallel", 1)])
+    / median(historical[("numba_parallel", w)])
+    for w in WORKERS
+]
+
 ax.plot(WORKERS, predicted, "--o",
-        label="Amdahl prediction", color="#64748b")
+        label="Amdahl prediction (before fix)", color="#64748b")
+ax.plot(WORKERS, before_fix, "-o",
+        label="Observed before fix", color="#d97706")
 ax.plot(WORKERS, observed, "-o",
-        label="Observed strong scaling", color="#d97706")
+        label="Observed after fix", color="#059669")
 
 ax.scatter(
     [32],
     [median(profiles[1], "total_s")
      / median(profiles[32], "total_s")],
     marker="D", color="#2563eb",
-    label="10,000-scenario profiling"
+    label="Pre-fix profiling (10,000 scenarios)"
 )
 
 ax.set_xscale("log", base=2)
@@ -327,7 +342,7 @@ ax.set_xticks(WORKERS)
 ax.set_xticklabels(WORKERS)
 ax.set_xlabel("Workers")
 ax.set_ylabel("Speedup")
-ax.set_title("Parallel Numba: Amdahl prediction vs measurement",
+ax.set_title("Parallel Numba: before and after RNG fix",
              loc="left", fontweight="bold")
 ax.grid(True, alpha=0.2)
 ax.legend(frameon=False)
@@ -352,7 +367,7 @@ ax.bar(["1 worker", "32 workers"], kernel,
        color="#059669")
 
 ax.set_ylabel("Median phase time (seconds)")
-ax.set_title("Numba phase profiling: 10,000 scenarios",
+ax.set_title("Pre-fix Numba profiling: 10,000 scenarios",
              loc="left", fontweight="bold")
 ax.legend(frameon=False, loc="upper center",
           bbox_to_anchor=(0.5, -0.12), ncol=2)
@@ -363,8 +378,8 @@ print("Strong benchmark rows: 165")
 print("Weak benchmark rows: 70")
 print(f"Diagnostic median: {diagnostic_time:.4f}s")
 print(f"Diagnostic efficiency: {diagnostic_efficiency:.2f}%")
-print(f"Estimated serial fraction: {serial_fraction:.4%}")
+print(f"Pre-fix estimated serial fraction: {serial_fraction:.4%}")
 print(f"Amdahl prediction at 32 workers: {predicted[5]:.4f}x")
 print(f"Theoretical limit: {1/serial_fraction:.4f}x")
-print(f"Observed strong speedup at 32: {observed[5]:.4f}x")
+print(f"Post-fix strong speedup at 32: {observed[5]:.4f}x")
 print(f"All tables and figures saved to {OUT}")
