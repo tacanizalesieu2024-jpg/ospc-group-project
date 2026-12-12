@@ -251,3 +251,48 @@ The equivalence test was executed using:
 
 Result: ALL CHECKS PASSED.
 
+## Team Contributions
+
+This project was developed collaboratively by six team members, with each member responsible for a specific aspect of the implementation, optimization, validation, or documentation.
+
+Iván Hermosilla: Financial Model Calibration
+
+Responsible for calibrating the financial parameters of the Monte Carlo simulation using historical data from the Spanish National Statistics Institute (INE), Banco de España, and Idealista. Developed Python scripts to estimate housing price growth, market volatility, rental growth, and Euribor parameters. Established documented assumptions for rental yields and vacancy rates, updated `src/model.py`, and explained the methodology and limitations in the README. Validated the updated financial model against the different computational implementations.
+
+Álvaro Franco: Final Benchmarking and Performance Analysis
+
+Responsible for executing the final computational experiments on the university cluster. Managed Slurm jobs, measured execution times across different worker configurations, and analyzed strong and weak scaling, speedup, and parallel efficiency. Contributed to profiling, reproducibility checks, final performance summaries, and experimental documentation. Also responsible for adding a quick-run example to the README to make the project easier to reproduce.
+
+Elena Santonja: NumPy Vectorization and Reproducibility
+
+Responsible for developing the NumPy-vectorized implementation of the Monte Carlo simulation, reducing Python interpreter overhead through numerical array operations. Tested different batch sizes and verified numerical consistency with the sequential implementation. Also assigned to perform a fresh-clone verification on the university cluster, following the README instructions and checking that the project can be executed and tested from scratch.
+
+Marina Villasante: Numba Optimization and Final Report
+
+Responsible for the Numba implementation, using compiled numerical operations to accelerate computationally intensive simulation tasks. Contributed to comparing optimized and original implementations while preserving financial correctness. Also responsible for consolidating the final written report, integrating each member's contribution, removing duplicated content, and ensuring consistency between the report and the final experimental results.
+
+Tomás Cañizales: Threading Experiment and Final Presentation
+
+Responsible for the Python threading implementation and the analysis of the Global Interpreter Lock (GIL). Examined the performance of multithreading in a CPU-bound simulation and compared its behavior with sequential and multiprocessing implementations. Also responsible for preparing the threading presentation slide, combining all team members' slides into one presentation, and coordinating the final slide deck.
+
+Enrique Lopez: Repository Verification and Final Consistency Checks
+
+Responsible for the final consistency review of the GitHub repository. His assigned checks include verifying contributor attribution, reviewing commit history, and ensuring that the submitted financial model matches the frozen `model-final` version. This helps protect reproducibility and ensures that the final submission uses the intended model configuration.
+
+Team Collaboration
+
+All team members contributed to the development and discussion of the project, including reviewing methodology, coordinating implementation decisions, preparing the final presentation, and ensuring that the simulation results remain consistent across the different execution methods.
+
+##Use of generative AI
+
+Generative AI tools were used as support tools during the development and documentation of this project.
+
+Their use included:
+- help with explaining technical concepts and statistical calculations,
+- support for debugging and improving Python scripts,
+- assistance in drafting and polishing documentation text,
+- help organizing task summaries and README sections.
+
+All final decisions, code execution, calibration choices, validation checks, and submitted results were reviewed and approved by the team.  
+No output produced by generative AI was accepted without verification against the project requirements, the source data, and the correctness tests included in the repository.
+
