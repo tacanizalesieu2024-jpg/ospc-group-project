@@ -7,7 +7,7 @@ floating-rate debt, what is the 5th-percentile 10-year IRR, and what is the
 probability that the loan-to-value (LTV) covenant is breached at least once?
 
 **Team:** 
-
+Tomas Cañizales, Alvaro Franco, Iván Hermosilla, Enrique Lopez, Elena Santonja and Marina Villasante.
 ## Final results
 
 All final experiments use the frozen financial model
