@@ -73,6 +73,38 @@ export PATH=/data/software/envs/ospc/bin:$PATH
 export PYTHONPATH="$PWD:$PWD/src"
 ```
 
+### Quick run (under 5 minutes)
+
+After configuring the Python environment above, run
+the following command from the repository root:
+
+```bash
+time python src/sequential.py --scenarios 2000 --properties 500 --seed 2026 --rep 1 --csv results/quick_run_local.csv
+```
+
+This runs 2,000 scenarios with 500 properties, one
+repetition and seed 2026 using sequential Python.
+
+No additional Slurm submission is required inside
+the allocated JupyterLab session.
+
+Verified on the fortran node on December 13, 2026:
+
+- Wall-clock runtime: 17.232 seconds.
+- Simulation runtime: 17.0967 seconds.
+- 5th-percentile annual IRR: 14.3913%.
+- Median annual IRR: 16.8597%.
+- Observed covenant breaches: 0 out of 2,000 scenarios.
+
+Runtime may vary depending on cluster load.
+
+Results are appended to `results/quick_run_local.csv`.
+This file is excluded from Git and does not modify
+the official benchmark dataset.
+
+This quick run is a reproducibility check, not a
+replacement for the official benchmarks.
+
 ### Numerical correctness tests
 
 ```bash
