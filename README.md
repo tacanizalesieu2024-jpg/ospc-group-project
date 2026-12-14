@@ -317,7 +317,7 @@ All team members contributed to the development and discussion of the project, i
 
 ##Use of generative AI
 
-Generative AI tools were used as support tools during the development and documentation of this project.
+Generative AI tools were used as support tools during the development and documentation of this project. Claude (Anthropic) was also used for help with coding, cluster debugging, and preparing the README and presentation slides.
 
 Their use included:
 - help with explaining technical concepts and statistical calculations,
@@ -327,4 +327,5 @@ Their use included:
 
 All final decisions, code execution, calibration choices, validation checks, and submitted results were reviewed and approved by the team.  
 No output produced by generative AI was accepted without verification against the project requirements, the source data, and the correctness tests included in the repository.
+
 
