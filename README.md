@@ -329,3 +329,5 @@ All final decisions, code execution, calibration choices, validation checks, and
 No output produced by generative AI was accepted without verification against the project requirements, the source data, and the correctness tests included in the repository.
 
 
+
+Claude (Anthropic) was also used for help with coding, cluster debugging, and preparing the README and presentation slides.
